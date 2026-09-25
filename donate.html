@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donate - Hope Cambo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header class="header">
+        <div class="logo">
+            <a href="index.html">🌱 HopeCambo</a>
+        </div>
+        <nav class="nav">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="donate.html" class="donate-btn active">Donate Now</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Page Title -->
+        <section class="page-title">
+            <h1>Support Our Cause</h1>
+            <p>Your contribution directly funds life-changing infrastructure and community assistance programs.</p>
+        </section>
+
+        <!-- Donation Form Section -->
+        <section class="form-section">
+            <div class="form-box">
+                <form action="#" method="POST">
+                    
+                    <!-- Frequency Options -->
+                    <div class="form-group">
+                        <label>Select Donation Frequency</label>
+                        <div class="radio-options">
+                            <label><input type="radio" name="frequency" value="one-time" checked> One-Time</label>
+                            <label><input type="radio" name="frequency" value="monthly"> Monthly</label>
+                        </div>
+                    </div>
+
+                    <!-- Preset Amounts -->
+                    <div class="form-group">
+                        <label>Select Amount</label>
+                        <div class="radio-options">
+                            <label><input type="radio" name="amount" value="25"> $25</label>
+                            <label><input type="radio" name="amount" value="50" checked> $50</label>
+                            <label><input type="radio" name="amount" value="100"> $100</label>
+                        </div>
+                    </div>
+
+                    <!-- Custom Amount -->
+                    <div class="form-group">
+                        <label for="custom-amount">Or Custom Amount ($ USD)</label>
+                        <input type="number" id="custom-amount" name="custom_amount" placeholder="Enter custom amount" min="1">
+                    </div>
+
+                    <hr>
+
+                    <!-- User Information -->
+                    <div class="form-group">
+                        <label for="full-name">Full Name</label>
+                        <input type="text" id="full-name" name="full_name" placeholder="Jane Doe" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="jane@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="campaign-select">Designate Contribution (Optional)</label>
+                        <select id="campaign-select" name="campaign">
+                            <option value="general">Where Needed Most</option>
+                            <option value="water">Clean Water for Rural Schools</option>
+                            <option value="digital">Digital Classrooms Initiative</option>
+                            <option value="food">Emergency Food Assistance</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Complete Donation</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-col">
+                <h3>🌱 HopeCambo</h3>
+                <p>Building resilient communities through transparent and impactful development programs.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="donate.html">Donate</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Info</h4>
+                <p>Email: contact@hopecambo.org</p>
+                <p>Phone: +1 (555) 019-2834</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 HopeCambo Non-Profit Organization. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
