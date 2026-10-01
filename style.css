@@ -94,7 +94,14 @@ img {
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.logo-icon {
+  font-size: 1.8rem;
+  vertical-align: middle;
 }
 
 .nav {
@@ -401,9 +408,29 @@ img {
   box-shadow: 0 6px 15px rgba(245, 158, 11, 0.4);
 }
 
+.card-icon,
 .emoji-icon {
   font-size: 2.8rem;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-icon .material-icons,
+.emoji-icon .material-icons {
+  font-size: 3rem;
+  color: var(--primary-emerald);
+}
+
+.about-card:nth-child(2) .card-icon .material-icons,
+.about-card:nth-child(2) .emoji-icon .material-icons {
+  color: var(--accent-blue);
+}
+
+.about-card:nth-child(3) .card-icon .material-icons,
+.about-card:nth-child(3) .emoji-icon .material-icons {
+  color: #059669;
 }
 
 /* Donate Page Specifics */
@@ -514,6 +541,17 @@ hr {
 .footer-col h4 {
   margin-bottom: 18px;
   color: #f8fafc;
+}
+
+.footer-col h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-logo-icon {
+  color: #34d399;
+  font-size: 1.6rem;
 }
 
 .footer-col p,
