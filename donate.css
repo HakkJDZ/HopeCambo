@@ -1,0 +1,682 @@
+/* ==========================================================
+   SHARED PART (same in all 3 CSS files): colors, reset,
+   header, footer
+   ========================================================== */
+
+/* Colors: warm paper + green + dark green. No gradients. */
+:root {
+  --paper: #faf5ec;      /* page background */
+  --paper-dark: #f0e8d8; /* alternate sections */
+  --white: #fffdf8;      /* cards */
+  --ink: #2a2118;        /* main text */
+  --muted: #6b5d4f;      /* secondary text */
+  --line: #d9ccb6;       /* borders */
+  --main: #5D9253;       /* MAIN COLOR (buttons, banners, accents) */
+  --main-dark: #477a3e;  /* hover + small text (easier to read) */
+  --leaf: #2f4b3c;       /* dark green (headings, banners) */
+  --gold-bg: #f3e1b5;    /* small labels */
+  --gold-text: #6b4a10;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  background-color: var(--paper);
+  color: var(--ink);
+}
+
+h1, h2, h3 {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  width: 100%;
+  display: block;
+}
+
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ---------- Header ---------- */
+.header {
+  background-color: var(--white);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 5%;
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo a {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--leaf);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.logo-icon {
+  font-size: 1.6rem;
+  color: var(--main);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+}
+
+.nav a {
+  margin-left: 24px;
+  color: var(--ink);
+  font-weight: 600;
+  padding-bottom: 2px;
+  border-bottom: 2px solid transparent;
+}
+
+.nav a:hover,
+.nav a.active {
+  border-bottom-color: var(--main);
+}
+
+.nav .donate-btn {
+  background-color: var(--main);
+  color: #fff;
+  padding: 8px 18px;
+  border-radius: 4px;
+  border-bottom: none;
+}
+
+.nav .donate-btn:hover {
+  background-color: var(--main-dark);
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  background-color: var(--leaf);
+  color: #fff;
+  padding-top: 50px;
+}
+
+.footer-content {
+  display: flex;
+  gap: 40px;
+  padding-bottom: 40px;
+}
+
+.footer-col {
+  flex: 1;
+}
+
+.footer-col h3,
+.footer-col h4 {
+  margin-bottom: 16px;
+  color: #fff;
+}
+
+.footer-col h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-logo-icon {
+  color: var(--gold-bg);
+  font-size: 1.6rem;
+}
+
+.footer-col p,
+.footer-col a {
+  color: #d5e0d8;
+  font-size: 0.95rem;
+}
+
+.footer-col ul li {
+  margin-bottom: 10px;
+}
+
+.footer-col a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  background-color: #223829;
+  text-align: center;
+  padding: 16px;
+  color: #b7c7bc;
+  font-size: 13px;
+}
+
+/* ==========================================================
+   DONATE PAGE ONLY (donate.html)
+   ========================================================== */
+
+/* ---------- Page banner ---------- */
+.page-title {
+  background-color: var(--main);
+  color: #fff;
+  text-align: center;
+  padding: 56px 20px;
+}
+
+.page-title h1 {
+  font-size: 2.4rem;
+  margin-bottom: 10px;
+}
+
+.page-title p {
+  color: #fff;
+  font-size: 1.1rem;
+}
+
+/* ---------- Donation form ---------- */
+.form-section {
+  padding: 60px 20px;
+  background-color: var(--paper-dark);
+}
+
+.form-box {
+  max-width: 520px;
+  margin: 0 auto;
+  background-color: var(--white);
+  padding: 35px;
+  border: 1px solid var(--line);
+  border-top: 5px solid var(--main);
+  border-radius: 6px;
+}
+
+.form-group {
+  margin-bottom: 22px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.radio-options {
+  display: flex;
+  gap: 15px;
+  background-color: var(--paper);
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.radio-options label {
+  font-weight: 600;
+  margin-bottom: 0;
+  cursor: pointer;
+}
+
+.radio-options input {
+  accent-color: var(--main);
+}
+
+.form-group input[type="number"],
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group select {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-size: 14px;
+  background-color: #fff;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--main);
+}
+
+hr {
+  border: 0;
+  border-top: 1px dashed var(--line);
+  margin: 25px 0;
+}
+
+.submit-btn {
+  width: 100%;
+  background-color: var(--main);
+  color: #fff;
+  padding: 14px;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: 1.05rem;
+  cursor: pointer;
+}
+
+.submit-btn:hover {
+  background-color: var(--main-dark);
+}
+
+/* ---------- Small screens (shared part) ---------- */
+@media (max-width: 768px) {
+  .header,
+  .footer-content {
+    flex-direction: column;
+  }
+
+  .nav {
+    margin-top: 12px;
+  }
+
+  .nav a {
+    margin-left: 0;
+    margin-right: 15px;
+  }
+}
+
+
+/* Simple fade-in animation when page loads */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+main {
+    animation: fadeIn 0.8s ease;
+}
+
+
+/* Thank you pop-in animation */
+@keyframes popIn {
+    0%   { transform: scale(0.92); opacity: 0; }
+    45%  { opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.pop {
+    animation: popIn 0.2s ease forwards;
+}
+
+/* Sign In nav button */
+.signin-btn {
+  border: 1.5px solid #38a169 !important;
+  border-bottom: 1.5px solid #38a169 !important;
+  color: #38a169 !important;
+  padding: 0.4rem 1rem !important;
+  border-radius: 6px;
+}
+.signin-btn:hover { background: #38a169 !important; color: #fff !important; }
+
+
+/* Nav avatar button (shown when logged in) */
+.avatar-btn { width:34px; height:34px; border-radius:50%; background:#38a169; color:#fff !important; display:inline-flex; align-items:center; justify-content:center; font-weight:700; font-size:0.95rem; border-bottom:none !important; text-decoration:none; }
+.avatar-btn:hover { background:#2f855a !important; }
+
+/* ==========================================================
+   KHQR / BAKONG PAYMENT POPUP MODAL
+   ========================================================== */
+
+.payment-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin-bottom: 18px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.khqr-mini-tag {
+  background-color: #e1232e;
+  color: #fff;
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  padding: 3px 7px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.khqr-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 24, 21, 0.65);
+  z-index: 1000;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.khqr-overlay.open {
+  display: flex;
+}
+
+.khqr-card {
+  width: 100%;
+  max-width: 375px;
+  margin: auto 0;
+  background: #ffffff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  animation: popIn 0.18s ease forwards;
+}
+
+.khqr-header {
+  background-color: #e1232e;
+  color: #fff;
+  padding: 11px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.khqr-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.khqr-logo-text {
+  font-size: 1.35rem;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.khqr-sub {
+  font-size: 0.78rem;
+  opacity: 0.9;
+}
+
+.khqr-close {
+  background: rgba(255, 255, 255, 0.18);
+  border: none;
+  color: #fff;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.khqr-close:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.khqr-notch-row {
+  display: flex;
+  justify-content: flex-end;
+  height: 10px;
+  background: #ffffff;
+}
+
+.khqr-notch-triangle {
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 18px 10px 0;
+  border-color: transparent #e1232e transparent transparent;
+}
+
+.khqr-body {
+  padding: 2px 20px 16px;
+}
+
+.khqr-merchant-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.khqr-merchant-name {
+  font-weight: 700;
+  font-size: 1rem;
+  color: #1f2937;
+}
+
+.khqr-merchant-id {
+  font-size: 0.78rem;
+  color: #6b7280;
+}
+
+.khqr-currency-switch {
+  display: inline-flex;
+  background: #f3f4f6;
+  border-radius: 999px;
+  padding: 2px;
+}
+
+.currency-btn {
+  border: none;
+  background: transparent;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #4b5563;
+  cursor: pointer;
+}
+
+.currency-btn.active {
+  background: #e1232e;
+  color: #fff;
+}
+
+.khqr-amount-display {
+  margin-top: 8px;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+#khqr-amount-text {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #111827;
+}
+
+.khqr-currency-code {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #6b7280;
+}
+
+.khqr-meta {
+  font-size: 0.8rem;
+  color: #6b7280;
+  margin-top: 2px;
+}
+
+.khqr-divider {
+  border-top: 2px dashed #e5e7eb;
+  margin: 10px 0;
+}
+
+.khqr-qr-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 8px;
+}
+
+#khqr-canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.khqr-timer-row {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 0.82rem;
+  color: #4b5563;
+}
+
+.timer-icon {
+  font-size: 1rem;
+  color: #e1232e;
+}
+
+.khqr-refresh-link {
+  background: none;
+  border: none;
+  color: #e1232e;
+  font-weight: 700;
+  font-size: 0.82rem;
+  cursor: pointer;
+  text-decoration: underline;
+  margin-left: 6px;
+}
+
+.khqr-banks {
+  margin-top: 12px;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 10px;
+  text-align: center;
+}
+
+.khqr-banks-title {
+  font-size: 0.74rem;
+  color: #4b5563;
+  margin-bottom: 7px;
+  font-weight: 600;
+}
+
+.khqr-bank-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+}
+
+.bank-pill {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  color: #fff;
+}
+
+.bank-bakong { background: #e1232e; }
+.bank-aba { background: #005d8f; }
+.bank-acleda { background: #1a3c6e; }
+.bank-wing { background: #65a30d; }
+.bank-canadia { background: #b91c1c; }
+.bank-chipmong { background: #d97706; }
+.bank-sathapana { background: #0284c7; }
+.bank-more { background: #e5e7eb; color: #374151; }
+
+.khqr-ref {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+.khqr-actions {
+  margin-top: 14px;
+}
+
+.khqr-confirm-btn {
+  width: 100%;
+  background: var(--main);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 0.98rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.khqr-confirm-btn:hover:not(:disabled) {
+  background: var(--main-dark);
+}
+
+.khqr-confirm-btn:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.khqr-secondary-actions {
+  margin-top: 8px;
+  display: flex;
+  gap: 8px;
+}
+
+.khqr-sec-btn {
+  flex: 1;
+  background: #f3f4f6;
+  color: #374151;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.khqr-sec-btn:hover {
+  background: #e5e7eb;
+}
+
+/* Thank You receipt summary */
+.thank-you-receipt {
+  margin: 18px auto 0;
+  max-width: 360px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px 18px;
+  text-align: left;
+  font-size: 0.92rem;
+}
+
+.thank-you-receipt p {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.thank-you-receipt p:last-child {
+  margin-bottom: 0;
+}
+

@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../css/about.css">
 </head>
 <body>
 
@@ -20,6 +20,7 @@
         <nav class="nav">
             <a href="index.html">Home</a>
             <a href="about.html" class="active">About Us</a>
+            <a href="login.html" class="signin-btn">Sign In</a>
             <a href="donate.html" class="donate-btn">Donate Now</a>
         </nav>
     </header>
@@ -83,16 +84,34 @@
                         <div class="card-icon"><span class="material-icons">handshake</span></div>
                         <h3>Community Driven</h3>
                         <p>We listen before we act. Projects are chosen and co-managed by local leaders to ensure long-term utility.</p>
+                        <details class="value-dropbox">
+                            <summary>More Info</summary>
+                            <div class="dropbox-content">
+                                <p>Local village committees help prioritize needs, select project sites, and nominate maintenance leads before construction starts.</p>
+                            </div>
+                        </details>
                     </div>
                     <div class="card about-card">
                         <div class="card-icon"><span class="material-icons">bar_chart</span></div>
                         <h3>Radical Transparency</h3>
                         <p>We publish open operational budgets and real-time project updates for complete accountability.</p>
+                        <details class="value-dropbox">
+                            <summary>More Info</summary>
+                            <div class="dropbox-content">
+                                <p>Every donor receives clear fund allocation breakdowns (85% programs, 10% operations, 5% admin) and quarterly progress summaries.</p>
+                            </div>
+                        </details>
                     </div>
                     <div class="card about-card">
                         <div class="card-icon"><span class="material-icons">recycling</span></div>
                         <h3>Sustainability First</h3>
                         <p>Every system we deploy is designed using renewable resources and locally sourced maintenance materials.</p>
+                        <details class="value-dropbox">
+                            <summary>More Info</summary>
+                            <div class="dropbox-content">
+                                <p>We prioritize solar power, durable local materials, and hands-on technician training so communities can keep systems running long-term.</p>
+                            </div>
+                        </details>
                     </div>
                 </div>
             </div>
@@ -124,6 +143,6 @@
             <p>&copy; 2026 HopeCambo Non-Profit Organization. All rights reserved.</p>
         </div>
     </footer>
-
+    <script src="../js/nav.js"></script>
 </body>
 </html>

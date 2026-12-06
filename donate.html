@@ -8,7 +8,32 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../css/donate.css">
+    <style>
+        /* Error message style */
+        .error-msg {
+            color: #e53e3e;
+            font-size: 0.85rem;
+            margin-top: 4px;
+        }
+        /* Thank you page icon */
+        .thank-you-box {
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+        .thank-icon {
+            font-size: 4rem;
+            color: #38a169;
+        }
+        .thank-you-box h2 {
+            margin-top: 1rem;
+            font-size: 1.8rem;
+        }
+        .thank-you-box p {
+            margin-top: 0.5rem;
+            color: #555;
+        }
+    </style>
 </head>
 <body>
 
@@ -20,6 +45,7 @@
         <nav class="nav">
             <a href="index.html">Home</a>
             <a href="about.html">About Us</a>
+            <a href="login.html" class="signin-btn">Sign In</a>
             <a href="donate.html" class="donate-btn active">Donate Now</a>
         </nav>
     </header>
@@ -70,11 +96,6 @@
                     </div>
 
                     <div class="form-group">
-                        <label for="email">Email Address</label>
-                        <input type="email" id="email" name="email" placeholder="jane@example.com" required>
-                    </div>
-
-                    <div class="form-group">
                         <label for="campaign-select">Designate Contribution (Optional)</label>
                         <select id="campaign-select" name="campaign">
                             <option value="general">Where Needed Most</option>
@@ -84,11 +105,94 @@
                         </select>
                     </div>
 
-                    <button type="submit" class="submit-btn">Complete Donation</button>
+                    <div class="payment-note">
+                        <span class="khqr-mini-tag">KHQR</span>
+                        <span>Pay safely with Bakong, ABA, ACLEDA, Wing &amp; all Cambodian banks</span>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Donate with KHQR / Bakong</button>
                 </form>
             </div>
         </section>
     </main>
+
+    <!-- KHQR / Bakong Payment Popup Modal -->
+    <div id="khqr-modal" class="khqr-overlay" aria-hidden="true" role="dialog" aria-labelledby="khqr-modal-title">
+        <div class="khqr-card">
+            <!-- Red KHQR Header -->
+            <div class="khqr-header">
+                <div class="khqr-brand">
+                    <span id="khqr-modal-title" class="khqr-logo-text">KHQR</span>
+                    <span class="khqr-sub">Bakong Cambodia</span>
+                </div>
+                <button type="button" id="khqr-close-btn" class="khqr-close" aria-label="Close payment popup">&times;</button>
+            </div>
+            <div class="khqr-notch-row">
+                <span class="khqr-notch-triangle"></span>
+            </div>
+
+            <!-- Merchant & Amount Details -->
+            <div class="khqr-body">
+                <div class="khqr-merchant-row">
+                    <div>
+                        <p class="khqr-merchant-name">HopeCambo Charity</p>
+                        <p class="khqr-merchant-id">Bakong ID: hopecambo@aba</p>
+                    </div>
+                    <div class="khqr-currency-switch" role="group" aria-label="Select currency">
+                        <button type="button" class="currency-btn active" data-currency="USD">USD</button>
+                        <button type="button" class="currency-btn" data-currency="KHR">KHR</button>
+                    </div>
+                </div>
+
+                <div class="khqr-amount-display">
+                    <span id="khqr-amount-text">$50.00</span>
+                    <span id="khqr-currency-label" class="khqr-currency-code">USD</span>
+                </div>
+                <p id="khqr-campaign-label" class="khqr-meta"></p>
+
+                <div class="khqr-divider"></div>
+
+                <!-- QR Code Box -->
+                <div class="khqr-qr-wrapper">
+                    <canvas id="khqr-canvas" width="220" height="220"></canvas>
+                </div>
+
+                <div class="khqr-timer-row">
+                    <span class="material-icons timer-icon">schedule</span>
+                    <span id="khqr-timer-text">QR expires in 03:00</span>
+                    <button type="button" id="khqr-refresh-btn" class="khqr-refresh-link" style="display:none;">Regenerate QR</button>
+                </div>
+
+                <!-- Supported Cambodian Banks -->
+                <div class="khqr-banks">
+                    <p class="khqr-banks-title">Scan with Bakong or any Cambodian bank app:</p>
+                    <div class="khqr-bank-list">
+                        <span class="bank-pill bank-bakong">Bakong</span>
+                        <span class="bank-pill bank-aba">ABA</span>
+                        <span class="bank-pill bank-acleda">ACLEDA</span>
+                        <span class="bank-pill bank-wing">Wing</span>
+                        <span class="bank-pill bank-canadia">Canadia</span>
+                        <span class="bank-pill bank-chipmong">Chip Mong</span>
+                        <span class="bank-pill bank-sathapana">Sathapana</span>
+                        <span class="bank-pill bank-more">+40 Banks</span>
+                    </div>
+                </div>
+
+                <p id="khqr-ref-text" class="khqr-ref"></p>
+
+                <!-- Payment Actions -->
+                <div class="khqr-actions">
+                    <button type="button" id="khqr-confirm-btn" class="khqr-confirm-btn">
+                        I Have Paid (Confirm)
+                    </button>
+                    <div class="khqr-secondary-actions">
+                        <button type="button" id="khqr-download-btn" class="khqr-sec-btn">Download QR</button>
+                        <button type="button" id="khqr-cancel-btn" class="khqr-sec-btn">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- Footer Section -->
     <footer class="footer">
@@ -116,5 +220,14 @@
         </div>
     </footer>
 
+    <script src="../js/khqr.js"></script>
+    <script src="../js/donate.js"></script>
+    <script src="../js/nav.js"></script>
+    <!-- Check login before showing donate page -->
+    <script>
+        if (sessionStorage.getItem("loggedIn") !== "true") {
+            window.location.href = "login.html?from=donate";
+        }
+    </script>
 </body>
 </html>

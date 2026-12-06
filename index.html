@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../css/index.css">
 </head>
 <body>
 
@@ -20,6 +20,7 @@
         <nav class="nav">
             <a href="index.html" class="active">Home</a>
             <a href="about.html">About Us</a>
+            <a href="login.html" class="signin-btn">Sign In</a>
             <a href="donate.html" class="donate-btn">Donate Now</a>
         </nav>
     </header>
@@ -41,15 +42,15 @@
         <section class="stats">
             <div class="container">
                 <div class="stat-box">
-                    <h2>120K+</h2>
+                    <h2 id="stat1">0K+</h2>
                     <p>Lives Impacted</p>
                 </div>
                 <div class="stat-box">
-                    <h2>45+</h2>
+                    <h2 id="stat2">0+</h2>
                     <p>Active Projects</p>
                 </div>
                 <div class="stat-box">
-                    <h2>98%</h2>
+                    <h2 id="stat3">0%</h2>
                     <p>Direct Impact Rate</p>
                 </div>
             </div>
@@ -76,7 +77,9 @@
                                 <span><strong>$37,500</strong> raised</span>
                                 <span>Goal: $50,000</span>
                             </div>
-                            <a href="donate.html" class="card-btn">Support Campaign</a>
+
+                            <a href="campaign-detail.html?id=water" class="info-toggle-btn">More Details</a>
+                            <a href="donate.html?campaign=water" class="card-btn">Support Campaign</a>
                         </div>
                     </div>
 
@@ -94,7 +97,9 @@
                                 <span><strong>$13,500</strong> raised</span>
                                 <span>Goal: $30,000</span>
                             </div>
-                            <a href="donate.html" class="card-btn">Support Campaign</a>
+
+                            <a href="campaign-detail.html?id=digital" class="info-toggle-btn">More Details</a>
+                            <a href="donate.html?campaign=digital" class="card-btn">Support Campaign</a>
                         </div>
                     </div>
 
@@ -112,7 +117,9 @@
                                 <span><strong>$45,000</strong> raised</span>
                                 <span>Goal: $50,000</span>
                             </div>
-                            <a href="donate.html" class="card-btn">Support Campaign</a>
+
+                            <a href="campaign-detail.html?id=food" class="info-toggle-btn">More Details</a>
+                            <a href="donate.html?campaign=food" class="card-btn">Support Campaign</a>
                         </div>
                     </div>
                 </div>
@@ -122,14 +129,7 @@
 
     <!-- Footer Section -->
     <footer class="footer">
-        <div class="container footer-content">
-            <div class="footer-col">
-                <h3><span class="material-icons footer-logo-icon">eco</span> HopeCambo</h3>
-                <p>Building resilient communities through transparent and impactful development programs.</p>
-            </div>
-            <div class="footer-col">
-                <h4>Quick Links</h4>
-                <ul>
+            <div class="container footer-content">
                     <li><a href="index.html">Home</a></li>
                     <li><a href="about.html">About Us</a></li>
                     <li><a href="donate.html">Donate</a></li>
@@ -145,6 +145,7 @@
             <p>&copy; 2026 HopeCambo Non-Profit Organization. All rights reserved.</p>
         </div>
     </footer>
-
+    <script src="../js/index.js"></script>
+    <script src="../js/nav.js"></script>
 </body>
 </html>
