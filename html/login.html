@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In – HopeCambo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    <link rel="stylesheet" href="../css/login.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <a href="index.html"><span class="material-icons logo-icon">eco</span> HopeCambo</a>
+        </div>
+        <nav class="nav">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="donate.html" class="donate-btn">Donate Now</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="login-section">
+            <div class="login-box">
+
+                <!-- Tabs: Sign In / Sign Up -->
+                <div class="tabs">
+                    <button class="tab active" id="tab-signin" onclick="showTab('signin')">Sign In</button>
+                    <button class="tab" id="tab-signup" onclick="showTab('signup')">Sign Up</button>
+                </div>
+
+                <!-- Sign In Form -->
+                <div id="form-signin">
+                    <h2>Welcome Back</h2>
+                    <p class="subtitle">Sign in to your HopeCambo account</p>
+
+                    <div class="form-group">
+                        <label for="signin-email">Email</label>
+                        <input type="email" id="signin-email" placeholder="you@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="signin-password">Password</label>
+                        <input type="password" id="signin-password" placeholder="Enter your password">
+                    </div>
+
+                    <div id="signin-error" class="error-msg" style="display:none"></div>
+
+                    <button class="submit-btn" onclick="handleSignIn()">Sign In</button>
+
+                    <div class="divider"><span>or continue with</span></div>
+
+                    <!-- Social Buttons -->
+                    <div class="social-buttons">
+                        <button class="social-btn gmail"     onclick="socialLogin('Gmail')">
+                            <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google"> Gmail
+                        </button>
+                        <button class="social-btn facebook"  onclick="socialLogin('Facebook')">
+                            <img src="https://www.svgrepo.com/show/475647/facebook-color.svg" alt="Facebook"> Facebook
+                        </button>
+                        <button class="social-btn telegram"  onclick="socialLogin('Telegram')">
+                            <img src="https://www.svgrepo.com/show/349527/telegram.svg" alt="Telegram"> Telegram
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sign Up Form -->
+                <div id="form-signup" style="display:none">
+                    <h2>Create Account</h2>
+                    <p class="subtitle">Join HopeCambo today</p>
+
+                    <div class="form-group">
+                        <label for="signup-name">Full Name</label>
+                        <input type="text" id="signup-name" placeholder="Jane Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-email">Email</label>
+                        <input type="email" id="signup-email" placeholder="you@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-password">Password</label>
+                        <input type="password" id="signup-password" placeholder="At least 6 characters">
+                    </div>
+
+                    <div id="signup-error" class="error-msg" style="display:none"></div>
+
+                    <button class="submit-btn" onclick="handleSignUp()">Create Account</button>
+
+                    <div class="divider"><span>or continue with</span></div>
+
+                    <div class="social-buttons">
+                        <button class="social-btn gmail"    onclick="socialLogin('Gmail')">
+                            <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google"> Gmail
+                        </button>
+                        <button class="social-btn facebook" onclick="socialLogin('Facebook')">
+                            <img src="https://www.svgrepo.com/show/475647/facebook-color.svg" alt="Facebook"> Facebook
+                        </button>
+                        <button class="social-btn telegram" onclick="socialLogin('Telegram')">
+                            <img src="https://www.svgrepo.com/show/349527/telegram.svg" alt="Telegram"> Telegram
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <script src="../js/login.js"></script>
+</body>
+</html>

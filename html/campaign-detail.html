@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campaign Details - HopeCambo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    <link rel="stylesheet" href="../css/campaign-detail.css">
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header class="header">
+        <div class="logo">
+            <a href="index.html"><span class="material-icons logo-icon">eco</span> HopeCambo</a>
+        </div>
+        <nav class="nav">
+            <a href="index.html" class="active">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="login.html" class="signin-btn">Sign In</a>
+            <a href="donate.html" class="donate-btn">Donate Now</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Page Banner -->
+        <section class="page-title">
+            <span class="category-badge" id="detail-category">Campaign</span>
+            <h1 id="detail-title">Loading Campaign...</h1>
+            <p id="detail-subtitle">Full project overview, impact goals, and field updates.</p>
+        </section>
+
+        <!-- Detail Content -->
+        <section class="detail-section">
+            <div class="container">
+                <div class="detail-card">
+                    <div class="detail-grid">
+                        <div class="detail-img-wrap">
+                            <img id="detail-image" src="" alt="Campaign Image">
+                        </div>
+
+                        <div class="detail-info">
+                            <h2>Project Overview</h2>
+                            <p id="detail-description"></p>
+
+                            <div class="progress">
+                                <div class="progress-bar" id="detail-progress-bar" style="width: 0%;"></div>
+                            </div>
+                            <div class="progress-text">
+                                <span><strong id="detail-raised">$0</strong> raised</span>
+                                <span id="detail-goal">Goal: $0</span>
+                            </div>
+
+                            <div class="meta-list">
+                                <p><strong>Location / Target:</strong> <span id="detail-target"></span></p>
+                                <p><strong>What Your Support Provides:</strong> <span id="detail-includes"></span></p>
+                                <p><strong>Current Progress:</strong> <span id="detail-status"></span></p>
+                            </div>
+
+                            <div class="detail-actions">
+                                <a href="donate.html" id="detail-donate-btn" class="btn btn-green">Support This Campaign</a>
+                                <a href="index.html" class="btn btn-outline">Back to Campaigns</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-col">
+                <h3><span class="material-icons footer-logo-icon">eco</span> HopeCambo</h3>
+                <p>Building resilient communities through transparent and impactful development programs.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="donate.html">Donate</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Info</h4>
+                <p>Email: contact@hopecambo.org</p>
+                <p>Phone: +1 (555) 019-2834</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 HopeCambo Non-Profit Organization. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/campaign-detail.js"></script>
+    <script src="../js/nav.js"></script>
+</body>
+</html>
